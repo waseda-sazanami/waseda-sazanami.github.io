@@ -1,1 +1,82 @@
+<style>
+:root{
+  --paper:#F6F6F3; --ink:#16181D; --indigo:#23406B; --water:#DCE5EE; --seal:#B83A2B; --mute:#5B6270;
+  --mincho:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --gothic:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{background:var(--paper);color:var(--ink);font-family:var(--gothic);line-height:1.9;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--seal);outline-offset:3px}
 
+/* ヒーロー */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:48px 24px}
+.ripples{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ripples circle{fill:none;stroke:var(--indigo);transform-origin:50% 50%;opacity:0;animation:spread 2.8s cubic-bezier(.2,.6,.3,1) forwards}
+.ripples circle:nth-child(1){stroke-width:2;animation-delay:.2s}
+.ripples circle:nth-child(2){stroke-width:1.5;animation-delay:.6s}
+.ripples circle:nth-child(3){stroke-width:1.2;animation-delay:1s}
+.ripples circle:nth-child(4){stroke-width:1;animation-delay:1.4s}
+@keyframes spread{from{transform:scale(.2);opacity:.55}to{transform:scale(1);opacity:.18}}
+.hero-inner{position:relative;display:flex;align-items:center;gap:clamp(20px,5vw,56px)}
+.hero h1{font-family:var(--mincho);font-weight:800;font-size:clamp(150px,34vmin,360px);line-height:1;color:var(--ink)}
+.hero-copy{font-family:var(--mincho);font-weight:500;writing-mode:vertical-rl;font-size:clamp(17px,2.6vmin,24px);letter-spacing:.35em;line-height:2;color:var(--indigo);border-right:2px solid var(--seal);padding-right:18px}
+
+/* セクション共通 */
+.sec{padding:96px 24px;max-width:860px;margin:0 auto}
+.sec h2{font-family:var(--mincho);font-weight:800;font-size:clamp(28px,5vw,40px);line-height:1.4;padding-bottom:22px;margin-bottom:32px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='10' viewBox='0 0 120 10'%3E%3Cpath d='M0 5 Q10 0 20 5 T40 5 T60 5 T80 5 T100 5 T120 5' fill='none' stroke='%2323406B' stroke-width='2'/%3E%3C/svg%3E") left bottom/120px 10px no-repeat}
+.sec p+p{margin-top:1.2em}
+.lead{font-family:var(--mincho);font-weight:500;font-size:clamp(18px,3vw,22px);line-height:2;margin-bottom:1.4em}
+.band{background:var(--water)}
+.band .sec{max-width:860px}
+
+/* 幹事長挨拶 */
+.sign{margin-top:32px;font-family:var(--mincho);font-weight:500;text-align:right}
+
+/* News */
+.news{list-style:none;padding:0;border-top:1px solid var(--indigo)}
+.news li{display:grid;grid-template-columns:7.5em 1fr;gap:16px;padding:20px 4px;border-bottom:1px solid rgba(35,64,107,.3)}
+.news time{color:var(--mute);font-variant-numeric:tabular-nums}
+.news a{text-decoration:none;font-weight:500}
+.news a:hover{color:var(--seal);text-decoration:underline}
+
+/* 問い合わせ */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:14px 26px;border:2px solid var(--indigo);color:var(--indigo);text-decoration:none;font-weight:500;border-radius:2px;transition:background .2s,color .2s}
+.btn:hover{background:var(--indigo);color:var(--paper)}
+.btn.main{background:var(--indigo);color:var(--paper)}
+.btn.main:hover{background:var(--seal);border-color:var(--seal)}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:32px 16px 40px}
+
+/* 画像・動画の枠 */
+.frame{position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;padding:12px;font-size:14px;line-height:1.7;color:var(--indigo);border:2px dashed var(--indigo);background:repeating-linear-gradient(45deg,#E9EDF2,#E9EDF2 12px,#DFE5EC 12px,#DFE5EC 24px)}
+.frame::before{content:attr(data-label);white-space:pre-line}
+.frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.frame:has(img),.frame:has(video){border:0}
+.frame.photo{aspect-ratio:3/2;margin-top:36px}
+.frame.wide{aspect-ratio:16/9;margin-top:28px}
+.frame.portrait{aspect-ratio:3/4}
+.msg{display:grid;grid-template-columns:240px 1fr;gap:36px;align-items:start}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.25}
+
+/* 下部ナビ */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--ink);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:8px}
+.dock a{flex:1;max-width:190px;text-align:center;text-decoration:none;color:var(--paper);padding:12px 6px;font-size:15px;font-weight:500;border-bottom:3px solid transparent;transition:border-color .2s,background .2s}
+.dock a:hover{background:rgba(255,255,255,.1)}
+.dock a.on{border-bottom-color:var(--seal)}
+
+@media (max-width:560px){
+  .news li{grid-template-columns:1fr;gap:2px}
+  .dock a{font-size:13px;padding:12px 2px}
+  .sec{padding:72px 20px}
+  .msg{grid-template-columns:1fr;gap:24px}
+  .frame.portrait{max-width:240px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .ripples circle{animation:none;opacity:.18}
+}
+</style>
